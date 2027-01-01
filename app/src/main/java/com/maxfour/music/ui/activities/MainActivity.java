@@ -145,15 +145,25 @@ public class MainActivity extends AbsSlidingMusicPanelActivity {
             drawerLayout.closeDrawers();
             switch (menuItem.getItemId()) {
                 case R.id.nav_library:
-                    new Handler().postDelayed(() -> setMusicChooser(LIBRARY), 200);
+                    new Handler().postDelayed(() -> {
+                        if (!isFinishing() && !isDestroyed() && !getSupportFragmentManager().isDestroyed() && !getSupportFragmentManager().isStateSaved()) {
+                            setMusicChooser(LIBRARY);
+                        }
+                    }, 200);
                     break;
                 case R.id.nav_folders:
-                    new Handler().postDelayed(() -> setMusicChooser(FOLDERS), 200);
+                    new Handler().postDelayed(() -> {
+                        if (!isFinishing() && !isDestroyed() && !getSupportFragmentManager().isDestroyed() && !getSupportFragmentManager().isStateSaved()) {
+                            setMusicChooser(FOLDERS);
+                        }
+                    }, 200);
                     break;
                 case R.id.action_scan:
                     new Handler().postDelayed(() -> {
-                        ScanMediaFolderChooserDialog dialog = ScanMediaFolderChooserDialog.create();
-                        dialog.show(getSupportFragmentManager(), "SCAN_MEDIA_FOLDER_CHOOSER");
+                        if (!isFinishing() && !isDestroyed() && !getSupportFragmentManager().isDestroyed() && !getSupportFragmentManager().isStateSaved()) {
+                            ScanMediaFolderChooserDialog dialog = ScanMediaFolderChooserDialog.create();
+                            dialog.show(getSupportFragmentManager(), "SCAN_MEDIA_FOLDER_CHOOSER");
+                        }
                     }, 200);
                     break;
                 case R.id.nav_equalizer:
